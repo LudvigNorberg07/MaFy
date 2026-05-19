@@ -31,7 +31,7 @@ if(isset($_POST['sendmsg'])){
 
         <section id="search">
             SEARCH FIELD + Filter
-            <a href="CreateDisscussion.php">New Discussion</a>
+            <a href="CreateDiscussion.php">New Discussion</a>
         </section>
 
         <!--Hämtar alla chattar-->
@@ -42,7 +42,7 @@ if(isset($_POST['sendmsg'])){
 
             <!--Skriver ut alla chattar-->
             <details class="expand">
-                <summary class="title"><p><?=$row['rating']?></p>&nbsp;&nbsp;<h1><?=$row['chatname']?></h1><div class="filler"></div><p><?=$row['Ma/Phy']?></p></summary>
+                <summary class="title"><p><?=$row['rating']?></p>&nbsp;&nbsp;<h1><?=$row['chatname']?></h1><div class="filler"></div><p><?=$row['MaPhy']?></p></summary>
                 <p class="title"><?=$row['description']?></p>
 
                 <!--Skriver ut meddelanden i chatten-->

@@ -24,7 +24,7 @@
         </section>
         <section>
             <h1>WELCOME</h1>
-            <p>ABOUT MaPhy</p>
+            <p>ABOUT MaPhy</p> 
         </section>
         <section>
             <h1>Discuss</h1>

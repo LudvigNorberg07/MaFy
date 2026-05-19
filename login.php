@@ -10,6 +10,7 @@ if(isset($_GET['logout'])){
     header("Location: index.php");
 }
 if(isset($_POST['Loginbtn'])){
+
     $user=fix($_POST['user']);
     $pass=md5(fix($_POST['pass']));
     $sql="SELECT * FROM users WHERE ((username='$user') AND (password='$pass'))";
@@ -20,7 +21,22 @@ if(isset($_POST['Loginbtn'])){
         $_SESSION['user']=$row['username'];
         $_SESSION['level']=$row['userlevel'];
         $_SESSION['id']=$row['id'];
-        header("Location: index.php");
+
+
+        if(isset($_POST['source'])){
+            if($_POST['source']=='a'){
+                header("Location: CreateDiscussion.php");
+                exit();
+            }else{
+                header("Location: index.php");
+                exit();
+            }
+        }else{
+            header("Location: index.php");
+            exit();
+        }
+        exit();
+
     }else{
         $_SESSION['mess']="Login Failed! Leaking ip";
     }    
@@ -41,6 +57,7 @@ if(isset($_POST['Loginbtn'])){
         <form action="login.php" method="post">
             <input type="text" name="user" id="user" placeholder="username">
             <input type="password" name="pass" id="pass" placeholder="password">
+            <input type="hidden" name="source" id="source" value="<?=$_GET['ypxxs']?>">
             <button type="submit" name="Loginbtn"> Login </button>
             <p>If you dont have an account <a href="register.php">Create one here!</a></p>
             <?php
@@ -49,7 +66,6 @@ if(isset($_POST['Loginbtn'])){
                 }
             ?>
         </form>
-
     </div>
 </body>
 </html>
