@@ -59,4 +59,7 @@ footer{
     display:grid;
     place-content:center;
 }
-
+section{
+    padding-left: calc(var(--size)/10);
+    padding-right: calc(var(--size)/10);
+}

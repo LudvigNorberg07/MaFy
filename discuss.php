@@ -41,7 +41,7 @@ if(isset($_POST['sendmsg'])){
         while($row=mysqli_fetch_assoc($chatResult)): ?>
 
             <!--Skriver ut alla chattar-->
-            <details class="expand">
+            <details class="expand" id="chat<?=$row['id']?>">
                 <summary class="title"><p><?=$row['rating']?></p>&nbsp;&nbsp;<h1><?=$row['chatname']?></h1><div class="filler"></div><p><?=$row['MaPhy']?></p></summary>
                 <p class="title"><?=$row['description']?></p>
 
@@ -75,3 +75,5 @@ if(isset($_POST['sendmsg'])){
     <?php require_once("usefullThings/_footer.php")?>
 </body>
 </html>
+<a href="discuss.php?vote=up&id=<?=$row['id']?>">upp-pil</a>
+<a href="discuss.php?vote=down&id=<?=$row['id']?>">ner-pil</a>
