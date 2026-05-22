@@ -25,4 +25,14 @@ function fix($str_raw){
     $str_raw=htmlspecialchars($str_raw); 
     return $str_raw;
 }
+function rating($chatid){
+    $db_host="localhost";
+    $db_user="root";
+    $db_pass="";
+    $db_name="MaPhy";
+    $conn=mysqli_connect($db_host, $db_user, $db_pass, $db_name);
+    $sql = "SELECT SUM(rating) FROM ratings WHERE chatid=$chatid";
+    $result = mysqli_query($conn, $sql);
+    return $result;
+}
 ?>

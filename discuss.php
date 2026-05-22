@@ -12,6 +12,41 @@ if(isset($_POST['sendmsg'])){
     header("Location: discuss.php#msg".$chatid);
     exit();
 }
+if(isset($_GET['vote'])){
+    $chatid=intval($_GET['id']);
+    $userid=intval($_SESSION['user']);
+    $sql = "SELECT * FROM ratings WHERE chatid=$chatid AND userid=$userid";
+    $result = mysqli_query($conn, $sql);
+    if(mysqli_num_rows($result)===1){
+        if($_GET['vote']=="up"){
+            $rating = 1;
+            $sql="UPDATE ratings SET rating=$rating WHERE chatid=$chatid AND userid=$userid";
+            $result=mysqli_query($conn, $sql);
+            header("Location: discuss.php#chat" .$chatid);
+        }elseif($_GET['vote']=="down"){
+            $rating = -1;
+            $sql="UPDATE ratings SET rating=$rating WHERE chatid=$chatid AND userid=$userid";
+            $result=mysqli_query($conn, $sql);
+            header("Location: discuss.php#chat" .$chatid);
+        }else{
+            header("Location: discuss.php#chat" .$chatid);
+        }
+    }else{
+        if($_GET['vote']=="up"){
+            $rating = 1;
+            $sql="INSERT INTO ratings (chatid,userid,rating) VALUES ($chatid,$userid,$rating)";
+            $result=mysqli_query($conn, $sql);
+            header("Location: discuss.php#chat" .$chatid);
+        }elseif($_GET['vote']=="down"){
+            $rating = -1;
+            $sql="INSERT INTO ratings (chatid,userid,rating) VALUES ($chatid,$userid,$rating)";
+            $result=mysqli_query($conn, $sql);
+            header("Location: discuss.php#chat" .$chatid);
+        }else{
+            header("Location: discuss.php#chat" .$chatid);
+        }
+    }
+}
 
 ?>
 <html lang="en">
@@ -42,7 +77,7 @@ if(isset($_POST['sendmsg'])){
 
             <!--Skriver ut alla chattar-->
             <details class="expand" id="chat<?=$row['id']?>">
-                <summary class="title"><p><?=$row['rating']?></p>&nbsp;&nbsp;<h1><?=$row['chatname']?></h1><div class="filler"></div><p><?=$row['MaPhy']?></p></summary>
+                <summary class="title"><p class="RatingSystem"><a href="discuss.php?vote=up&id=<?=$row['id']?>">⬆️</a><?=rating($row['id'])?><a href="discuss.php?vote=down&id=<?=$row['id']?>">⬇️</a></p>&nbsp;&nbsp;<h1><?=$row['chatname']?></h1><div class="filler"></div><p><?=$row['MaPhy']?></p></summary>
                 <p class="title"><?=$row['description']?></p>
 
                 <!--Skriver ut meddelanden i chatten-->
@@ -75,5 +110,3 @@ if(isset($_POST['sendmsg'])){
     <?php require_once("usefullThings/_footer.php")?>
 </body>
 </html>
-<a href="discuss.php?vote=up&id=<?=$row['id']?>">upp-pil</a>
-<a href="discuss.php?vote=down&id=<?=$row['id']?>">ner-pil</a>

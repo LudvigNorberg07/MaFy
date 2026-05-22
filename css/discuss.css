@@ -32,3 +32,8 @@
 .filler{
     flex-grow:5;
 }
+.RatingSystem{
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+}
