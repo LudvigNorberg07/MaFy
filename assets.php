@@ -31,8 +31,9 @@ function rating($chatid){
     $db_pass="";
     $db_name="MaPhy";
     $conn=mysqli_connect($db_host, $db_user, $db_pass, $db_name);
-    $sql = "SELECT SUM(rating) FROM ratings WHERE chatid=$chatid";
+    $sql = "SELECT SUM(rating) AS total FROM ratings WHERE chatid=$chatid";
     $result = mysqli_query($conn, $sql);
-    return $result;
+    $row = mysqli_fetch_assoc($result);
+    return $row['total'] ?? 0;
 }
 ?>

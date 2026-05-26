@@ -12,42 +12,43 @@ if(isset($_POST['sendmsg'])){
     header("Location: discuss.php#msg".$chatid);
     exit();
 }
-if(isset($_GET['vote'])){
-    $chatid=intval($_GET['id']);
-    $userid=intval($_SESSION['user']);
-    $sql = "SELECT * FROM ratings WHERE chatid=$chatid AND userid=$userid";
-    $result = mysqli_query($conn, $sql);
-    if(mysqli_num_rows($result)===1){
-        if($_GET['vote']=="up"){
-            $rating = 1;
-            $sql="UPDATE ratings SET rating=$rating WHERE chatid=$chatid AND userid=$userid";
-            $result=mysqli_query($conn, $sql);
-            header("Location: discuss.php#chat" .$chatid);
-        }elseif($_GET['vote']=="down"){
-            $rating = -1;
-            $sql="UPDATE ratings SET rating=$rating WHERE chatid=$chatid AND userid=$userid";
-            $result=mysqli_query($conn, $sql);
-            header("Location: discuss.php#chat" .$chatid);
+if(islevel(10)){
+    if(isset($_GET['vote'])){
+        $chatid=intval($_GET['id']);
+        $userid=intval($_SESSION['id']);
+        $sql = "SELECT * FROM ratings WHERE (chatid=$chatid AND userid=$userid)";
+        $result = mysqli_query($conn, $sql);
+        if(mysqli_num_rows($result)===1){
+            if($_GET['vote']=="up"){
+                $rating = 1;
+                $sql="UPDATE ratings SET rating=$rating WHERE (chatid=$chatid AND userid=$userid)";
+                $result=mysqli_query($conn, $sql);
+                header("Location: discuss.php#chat" .$chatid);
+            }elseif($_GET['vote']=="down"){
+                $rating = -1;
+                $sql="UPDATE ratings SET rating=$rating WHERE (chatid=$chatid AND userid=$userid)";
+                $result=mysqli_query($conn, $sql);
+                header("Location: discuss.php#chat" .$chatid);
+            }else{
+                header("Location: discuss.php#chat" .$chatid);
+            }
         }else{
-            header("Location: discuss.php#chat" .$chatid);
-        }
-    }else{
-        if($_GET['vote']=="up"){
-            $rating = 1;
-            $sql="INSERT INTO ratings (chatid,userid,rating) VALUES ($chatid,$userid,$rating)";
-            $result=mysqli_query($conn, $sql);
-            header("Location: discuss.php#chat" .$chatid);
-        }elseif($_GET['vote']=="down"){
-            $rating = -1;
-            $sql="INSERT INTO ratings (chatid,userid,rating) VALUES ($chatid,$userid,$rating)";
-            $result=mysqli_query($conn, $sql);
-            header("Location: discuss.php#chat" .$chatid);
-        }else{
-            header("Location: discuss.php#chat" .$chatid);
+            if($_GET['vote']=="up"){
+                $rating = 1;
+                $sql="INSERT INTO ratings (chatid,userid,rating) VALUES ($chatid,$userid,$rating)";
+                $result=mysqli_query($conn, $sql);
+                header("Location: discuss.php#chat" .$chatid);
+            }elseif($_GET['vote']=="down"){
+                $rating = -1;
+                $sql="INSERT INTO ratings (chatid,userid,rating) VALUES ($chatid,$userid,$rating)";
+                $result=mysqli_query($conn, $sql);
+                header("Location: discuss.php#chat" .$chatid);
+            }else{
+                header("Location: discuss.php#chat" .$chatid);
+            }
         }
     }
 }
-
 ?>
 <html lang="en">
 <head>
@@ -64,10 +65,7 @@ if(isset($_GET['vote'])){
 
     <main class="discussMain">
 
-        <section id="search">
-            SEARCH FIELD + Filter
-            <a href="CreateDiscussion.php">New Discussion</a>
-        </section>
+        <a href="CreateDiscussion.php" class="NewDisc">New Discussion</a>
 
         <!--Hämtar alla chattar-->
         <?php

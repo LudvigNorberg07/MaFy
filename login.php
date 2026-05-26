@@ -57,7 +57,7 @@ if(isset($_POST['Loginbtn'])){
         <form action="login.php" method="post">
             <input type="text" name="user" id="user" placeholder="username">
             <input type="password" name="pass" id="pass" placeholder="password">
-            <input type="hidden" name="source" id="source" value="<?=$_GET['ypxxs']?>">
+            <input type="hidden" name="source" id="source" value="<?php echo $_GET['ypxxs'] ?? "p"?>">
             <button type="submit" name="Loginbtn"> Login </button>
             <p>If you dont have an account <a href="register.php">Create one here!</a></p>
             <?php
