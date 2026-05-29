@@ -63,3 +63,7 @@ section{
     padding-left: calc(var(--size)/10);
     padding-right: calc(var(--size)/10);
 }
+.studyHeader{
+    margin-left:auto;
+    margin-right:auto;
+}

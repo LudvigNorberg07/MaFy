@@ -69,13 +69,18 @@ if(islevel(10)){
 
         <!--Hämtar alla chattar-->
         <?php
-        $sql = "SELECT * FROM chat";
+        $sql = "SELECT chat.*, COALESCE(SUM(ratings.rating), 0) AS total_rating 
+                FROM chat 
+                LEFT JOIN ratings ON chat.id = ratings.chatid 
+                GROUP BY chat.id 
+                ORDER BY total_rating DESC";
+
         $chatResult = mysqli_query($conn, $sql); 
         while($row=mysqli_fetch_assoc($chatResult)): ?>
 
             <!--Skriver ut alla chattar-->
             <details class="expand" id="chat<?=$row['id']?>">
-                <summary class="title"><p class="RatingSystem"><a href="discuss.php?vote=up&id=<?=$row['id']?>">⬆️</a><?=rating($row['id'])?><a href="discuss.php?vote=down&id=<?=$row['id']?>">⬇️</a></p>&nbsp;&nbsp;<h1><?=$row['chatname']?></h1><div class="filler"></div><p><?=$row['MaPhy']?></p></summary>
+                <summary class="title"><p class="RatingSystem"><a href="discuss.php?vote=up&id=<?=$row['id']?>">⬆️</a><?=$row['total_rating']?><a href="discuss.php?vote=down&id=<?=$row['id']?>">⬇️</a></p>&nbsp;&nbsp;<h1><?=$row['chatname']?></h1><div class="filler"></div><p><?=$row['MaPhy']?></p></summary>
                 <p class="title"><?=$row['description']?></p>
 
                 <!--Skriver ut meddelanden i chatten-->

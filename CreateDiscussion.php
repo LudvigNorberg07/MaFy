@@ -2,6 +2,7 @@
 <?php
 require_once("assets.php");
 
+//Skapar ny chatt
 if(isset($_POST['CreateBtn'])){
     $title=fix($_POST['header']);
     $description=fix($_POST['description']);
@@ -16,7 +17,7 @@ if(isset($_POST['CreateBtn'])){
     if(mysqli_num_rows($result)==1){
         $row=mysqli_fetch_assoc($result);
         $chatid=$row['id'];
-        header("Location: discuss.php#msg".$chatid);
+        header("Location: discuss.php#msg".$row['id']);
         exit();
     }
 }
